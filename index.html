@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vita Dream: Rule to Visual — Smart Poster Generator (Template VITA-R2V-4x5-v1.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot-grid" aria-hidden="true">
+          <i style="background:#43B02A"></i>
+          <i style="background:#1464F4"></i>
+          <i style="background:#162B75"></i>
+          <i style="background:#D49B1A"></i>
+        </span>
+        <div class="brand-mark-text">
+          <strong>Vita Dream</strong>
+          <span>Rule to Visual · Smart Poster Generator</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#workflow">Workflow</a>
+        <a href="#gallery">9 Poster Kiểm Thử</a>
+        <a href="#generator">Thử Nghiệm Live</a>
+        <a href="#template-spec">Template Vita Dream</a>
+        <a href="#quality">Chất Lượng</a>
+      </nav>
+      <div class="header-meta">
+        <span class="template-badge">VITA-R2V-4x5-v1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow-pill">
+          <span class="pulse-dot"></span>
+          <span>1 Template Khóa Cứng · 3 Thương Hiệu · 9 Brief Thực Chiến</span>
+        </div>
+        <h1>Biến nội quy dài dòng thành poster hiểu trong <span class="highlight-text">3–5 giây</span></h1>
+        <p class="hero-motto-core">Một quy tắc – Một hình ảnh – Một thông điệp.</p>
+        <p class="hero-desc">
+          Hệ thống template AI tái sử dụng chuẩn doanh nghiệp trên nền tảng <strong>Vita Dream</strong>.
+          Chỉ cần thay đổi 4 trường đầu vào <code>Brand · Rule · Audience · Context</code> — giữ nguyên
+          100% quy trình, phong cách thị giác và bố cục dọc <strong>4:5 (1600×2000px)</strong>, không tạo logo giả,
+          không sai chính tả tiếng Việt.
+        </p>
+        <div class="hero-actions">
+          <a href="#gallery" class="btn btn-primary">Xem 9 Poster theo Thương hiệu</a>
+          <a href="#generator" class="btn btn-secondary">Tạo Poster từ Brief mới</a>
+        </div>
+        <div class="hero-kpis">
+          <div class="kpi-item">
+            <strong>4:5</strong>
+            <span>Chuẩn dọc 1600×2000px</span>
+          </div>
+          <div class="kpi-item">
+            <strong>0</strong>
+            <span>Chỉnh sửa workflow qua 9 brief</span>
+          </div>
+          <div class="kpi-item">
+            <strong>3–5s</strong>
+            <span>Thời gian hiểu thông điệp</span>
+          </div>
+          <div class="kpi-item">
+            <strong>100%</strong>
+            <span>Chuẩn chính tả &amp; nhận diện</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini 3-Brand Consistency Preview Deck -->
+      <div class="hero-visual-deck" aria-label="Xem trước tính nhất quán trên 3 thương hiệu">
+        <div class="deck-card deck-card-left" data-open-brief="vb-02">
+          <img src="posters/vinbus/02-nhuong-ghe-uu-tien.png" alt="Poster VinBus Nhường ghế ưu tiên" />
+          <span class="deck-tag tag-vinbus">VinBus · Xe buýt</span>
+        </div>
+        <div class="deck-card deck-card-center" data-open-brief="vf-01">
+          <img src="posters/vinfast/04-bat-buoc-doi-mu-bao-ho.png" alt="Poster VinFast Bắt buộc đội mũ bảo hộ" />
+          <span class="deck-tag tag-vinfast">VINFAST · Nhà máy</span>
+        </div>
+        <div class="deck-card deck-card-right" data-open-brief="vh-02">
+          <img src="posters/vinhomes/08-tre-em-can-nguoi-lon-giam-sat.png" alt="Poster Vinhomes Trẻ em cần người lớn giám sát" />
+          <span class="deck-tag tag-vinhomes">VINHOMES · Hồ bơi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: 4-Stage Workflow Architecture -->
+  <section id="workflow" class="section section-tinted">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">KIẾN TRÚC WORKFLOW TÁI SỬ DỤNG</span>
+        <h2>Input Brief → Analyze Rule → Generate Visual → Final Poster</h2>
+        <p>Tách biệt hoàn toàn <strong>Dữ liệu Brief (thay đổi)</strong> khỏi <strong>Động cơ Template (khóa cứng)</strong> để đảm bảo 100% khả năng tái sử dụng và triệt tiêu lỗi chữ/logo của AI.</p>
+      </div>
+
+      <div class="workflow-track" id="workflowTrack">
+        <!-- Populated dynamically from workflow-config -->
+      </div>
+
+      <div class="guardrails-strip">
+        <div class="guardrail-card">
+          <div class="guardrail-icon">01</div>
+          <div>
+            <h4>Tách lớp Ảnh &amp; Chữ (Zero-Typo Guarantee)</h4>
+            <p>Stage 3 chỉ sinh hình minh họa sạch không chứa chữ hoặc logo. Toàn bộ tiêu đề 4–7 từ, 1 câu thông điệp, icon vector và wordmark được ghép ở Stage 4 bằng hệ thống layout 4:5 cố định.</p>
+          </div>
+        </div>
+        <div class="guardrail-card">
+          <div class="guardrail-icon">02</div>
+          <div>
+            <h4>Không tạo Logo giả (Authentic Brand Lockup)</h4>
+            <p>Nhận diện thương hiệu được tiêm trực tiếp từ Brand Identity Registry (màu chuẩn + wordmark chính danh hoặc khe tải file SVG/PNG logo gốc từ Brand Center), không bao giờ để AI bịa logo.</p>
+          </div>
+        </div>
+        <div class="guardrail-card">
+          <div class="guardrail-icon">03</div>
+          <div>
+            <h4>1 Master Prompt &amp; 1 Lưới 4:5 Duy Nhất</h4>
+            <p>Tất cả 9 poster của VinBus, VinFast và Vinhomes chạy cùng một cấu trúc template <code>VITA-R2V-4x5-v1.0</code> — chỉ thay đổi dữ liệu Brief đầu vào.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 9 Test Posters Grouped by Brand -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-head section-head-split">
+        <div>
+          <span class="section-kicker">KIỂM THỬ KHẢ NĂNG TÁI SỬ DỤNG · 9/9 POSTER HOÀN CHỈNH</span>
+          <h2>So sánh kết quả theo từng Thương hiệu</h2>
+          <p>Cùng 1 cấu trúc bố cục dọc 4:5, cùng 1 phong cách minh họa 3D editorial tối giản — tự động chuyển hóa trọn vẹn theo màu sắc và ngữ cảnh của từng thương hiệu.</p>
+        </div>
+        <div class="view-switcher" role="tablist" aria-label="Chế độ xem bộ sưu tập">
+          <button class="switch-btn active" data-view="grouped" role="tab" aria-selected="true">Theo từng thương hiệu</button>
+          <button class="switch-btn" data-view="matrix" role="tab" aria-selected="false">Lưới 9 poster đồng nhất</button>
+        </div>
+      </div>
+
+      <!-- Brand Filter Pills -->
+      <div class="brand-filter-bar" id="brandFilterBar">
+        <button class="filter-pill active" data-brand="all">Tất cả 3 thương hiệu (9)</button>
+        <button class="filter-pill" data-brand="vinbus"><span class="dot" style="background:#43B02A"></span>VinBus · Xe buýt (3)</button>
+        <button class="filter-pill" data-brand="vinfast"><span class="dot" style="background:#1464F4"></span>VINFAST · Nhà máy (3)</button>
+        <button class="filter-pill" data-brand="vinhomes"><span class="dot" style="background:#162B75"></span>VINHOMES · Hồ bơi (3)</button>
+      </div>
+
+      <!-- Gallery Mount -->
+      <div id="posterGalleryRoot"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Live Smart Poster Generator -->
+  <section id="generator" class="section section-tinted">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">THỬ NGHIỆM KHẢ NĂNG TÁI SỬ DỤNG TRỰC TIẾP</span>
+        <h2>Live Smart Poster Generator Sandbox</h2>
+        <p>Thử nhập một <strong>Brief hoàn toàn mới</strong> hoặc tạo <strong>Thương hiệu mới</strong> (ví dụ: Vinmec, Vinschool, Vinpearl...) ngay trên cùng template <code>VITA-R2V-4x5-v1.0</code> mà không sửa bất kỳ dòng code layout nào.</p>
+      </div>
+
+      <div class="studio-workspace">
+        <!-- Left Control Panel -->
+        <div class="studio-controls">
+          <div class="control-block">
+            <div class="control-header">
+              <span class="step-pill">Stage 1</span>
+              <h3>Input Brief</h3>
+            </div>
+
+            <div class="form-row">
+              <label for="genBrandSelect">Thương hiệu (Brand)</label>
+              <select id="genBrandSelect">
+                <option value="vinbus">VinBus — Xe buýt (#43B02A)</option>
+                <option value="vinfast">VINFAST — Nhà máy (#1464F4)</option>
+                <option value="vinhomes">VINHOMES — Hồ bơi (#162B75 / #D49B1A)</option>
+                <option value="custom">+ Thương hiệu tùy chỉnh mới (Vinmec, Vinschool...)</option>
+              </select>
+            </div>
+
+            <div id="customBrandFields" class="custom-brand-box hidden">
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="customBrandName">Tên thương hiệu</label>
+                  <input type="text" id="customBrandName" value="VINMEC" placeholder="VD: VINMEC, VINSCHOOL..." />
+                </div>
+                <div class="form-row">
+                  <label for="customBrandTagline">Tagline chân trang</label>
+                  <input type="text" id="customBrandTagline" value="Chăm sóc bằng tài năng, y đức và sự thấu cảm" />
+                </div>
+              </div>
+              <div class="form-grid-3">
+                <div class="form-row">
+                  <label for="customPrimaryColor">Màu chủ đạo</label>
+                  <input type="color" id="customPrimaryColor" value="#0F766E" />
+                </div>
+                <div class="form-row">
+                  <label for="customDarkColor">Màu chữ tối</label>
+                  <input type="color" id="customDarkColor" value="#0B2729" />
+                </div>
+                <div class="form-row">
+                  <label for="customAccentColor">Màu nhấn</label>
+                  <input type="color" id="customAccentColor" value="#14B8A6" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="customLogoUpload">Logo chính thức (.SVG / .PNG — tùy chọn)</label>
+                <input type="file" id="customLogoUpload" accept="image/svg+xml,image/png,image/webp" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="genRuleInput">Quy định gốc (Rule)</label>
+              <textarea id="genRuleInput" rows="2" placeholder="VD: Không hút thuốc trong khuôn viên bệnh viện.">Không hút thuốc trong khu vực sảnh và hành lang.</textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="genAudienceInput">Đối tượng xem (Audience)</label>
+                <input type="text" id="genAudienceInput" value="Khách hàng, cư dân và nhân sự" />
+              </div>
+              <div class="form-row">
+                <label for="genContextInput">Địa điểm (Context)</label>
+                <input type="text" id="genContextInput" value="SẢNH CHÍNH" />
+              </div>
+            </div>
+
+            <div class="quick-presets">
+              <span>Nạp nhanh mẫu test mới:</span>
+              <button type="button" class="preset-chip" data-preset="vinmec">Vinmec · Giữ yên lặng khoa khám</button>
+              <button type="button" class="preset-chip" data-preset="vinschool">Vinschool · Xếp hàng văn minh</button>
+              <button type="button" class="preset-chip" data-preset="vinpearl">Vinpearl · Không xả rác bãi biển</button>
+            </div>
+          </div>
+
+          <!-- Stage 2 Live Output -->
+          <div class="control-block">
+            <div class="control-header">
+              <span class="step-pill">Stage 2</span>
+              <h3>Analyze Rule (Tự động phân tích)</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="genRuleType">Nhóm quy định</label>
+                <select id="genRuleType">
+                  <option value="PROHIBITION">PROHIBITION — Quy định cấm</option>
+                  <option value="MANDATORY">MANDATORY — Bắt buộc tuân thủ</option>
+                  <option value="ETIQUETTE">ETIQUETTE — Văn minh chung</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="genIconSelect">Icon hỗ trợ nhận biết</label>
+                <select id="genIconSelect">
+                  <option value="prohibition-generic">Cấm chung (ISO)</option>
+                  <option value="mandatory-generic">Bắt buộc / Bảo vệ</option>
+                  <option value="etiquette-generic">Văn minh / Tận tâm</option>
+                  <option value="quiet-bus">Yên tĩnh / Tai nghe</option>
+                  <option value="priority-seat">Ghế ưu tiên</option>
+                  <option value="no-smelly-food">Cấm thực phẩm có mùi</option>
+                  <option value="hard-hat">Mũ bảo hộ</option>
+                  <option value="no-phone">Cấm điện thoại</option>
+                  <option value="restricted-area">Khu vực hạn chế</option>
+                  <option value="no-running">Cấm chạy nhảy</option>
+                  <option value="adult-supervision">Người lớn giám sát</option>
+                  <option value="no-glass">Cấm đồ thủy tinh</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="genHeadlineInput">Tiêu đề nổi bật (tối đa 5–8 từ) <span id="headlineWordCounter" class="word-counter"></span></label>
+              <input type="text" id="genHeadlineInput" />
+            </div>
+            <div class="form-row">
+              <label for="genSubmessageInput">Một câu thông điệp ngắn gọn</label>
+              <textarea id="genSubmessageInput" rows="2"></textarea>
+            </div>
+          </div>
+
+          <!-- Stage 3 Visual Prompt & Upload -->
+          <div class="control-block">
+            <div class="control-header">
+              <span class="step-pill">Stage 3</span>
+              <h3>Generate Visual Prompt (Dán vào Vita Dream)</h3>
+              <button type="button" class="btn-mini" id="copyLivePromptBtn">Sao chép Prompt</button>
+            </div>
+            <pre class="prompt-code-box" id="liveVisualPromptOutput"></pre>
+            <div class="form-row" style="margin-top:12px;">
+              <label for="genVisualUpload">Tải hình minh họa từ Stage 3 vào khung 4:3 (hoặc chọn ảnh mẫu)</label>
+              <div class="upload-inline">
+                <input type="file" id="genVisualUpload" accept="image/*" />
+                <button type="button" class="btn-mini" id="clearCustomVisualBtn">Xóa ảnh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live 4:5 Poster Preview -->
+        <div class="studio-preview-col">
+          <div class="preview-toolbar">
+            <div>
+              <strong>Stage 4 · Live Poster 4:5</strong>
+              <span class="preview-dim">1600 × 2000 px · Khóa cấu trúc</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="exportLivePosterBtn">Tải Poster PNG (4:5)</button>
+          </div>
+          <div class="live-poster-stage" id="livePosterStage">
+            <div class="live-poster-scaler" id="livePosterMount"></div>
+          </div>
+          <p class="preview-hint">Poster xem trước bên trên sử dụng chính xác cùng 1 engine <code>VitaPosterEngine</code> đã xuất 9 poster chính thức.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Copy-Ready Vita Dream Template Specification -->
+  <section id="template-spec" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">TRIỂN KHAI TRÊN NỀN TẢNG VITA DREAM</span>
+        <h2>Bộ Template Khóa Cứng (Copy-Paste Ready)</h2>
+        <p>Sao chép nguyên trạng System Prompt (Stage 2), Master Visual Prompt (Stage 3) và Schema Brand Kit để chạy trực tiếp trong workflow Vita Dream.</p>
+      </div>
+
+      <div class="spec-tabs" role="tablist">
+        <button class="spec-tab active" data-spec="system-prompt">Stage 2 · System Prompt (Analyze Rule)</button>
+        <button class="spec-tab" data-spec="visual-prompt">Stage 3 · Master Visual Prompt</button>
+        <button class="spec-tab" data-spec="brand-schema">Brand Kit &amp; Brief Schema (JSON)</button>
+      </div>
+
+      <div class="spec-panel-wrap">
+        <div class="spec-panel-bar">
+          <span id="specPanelTitle">System Prompt cho bước Analyze Rule (VITA-R2V-4x5-v1.0)</span>
+          <button type="button" class="btn-mini" id="copySpecBtn">Sao chép nội dung</button>
+        </div>
+        <pre class="spec-code" id="specCodeBlock"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: 5-Criteria Quality Evaluation Matrix -->
+  <section id="quality" class="section section-tinted">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">TIÊU CHUẨN CHẤT LƯỢNG DOANH NGHIỆP</span>
+        <h2>Bảng Đánh Giá 5 Tiêu Chí Trên 9 Poster</h2>
+        <p>Đánh giá độc lập từng poster đầu ra theo 5 trục tiêu chuẩn: <strong>Message Clarity</strong>, <strong>Visual Quality</strong>, <strong>Brand Consistency</strong>, <strong>Accuracy</strong> và <strong>Reusability</strong>.</p>
+      </div>
+
+      <div class="quality-summary-grid" id="qualitySummaryGrid"></div>
+
+      <div class="table-wrap">
+        <table class="quality-table" id="qualityTable">
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Thương hiệu &amp; Bối cảnh</th>
+              <th>Tiêu đề Poster (4–7 từ)</th>
+              <th>Message Clarity</th>
+              <th>Visual Quality</th>
+              <th>Brand Consistency</th>
+              <th>Accuracy</th>
+              <th>Reusability</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="qualityTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Signature Banner -->
+  <footer class="closing-footer">
+    <div class="container closing-inner">
+      <span class="closing-eyebrow">VITA DREAM · RULE TO VISUAL</span>
+      <blockquote>“Don't make people read the rules. Make them see the message.”</blockquote>
+      <p class="closing-vi">Đừng bắt mọi người đọc nội quy. Hãy khiến họ nhìn là hiểu.</p>
+      <div class="closing-meta">
+        <span>Template ID: VITA-R2V-4x5-v1.0</span>
+        <span>·</span>
+        <span>9/9 Poster 1600×2000px (4:5)</span>
+        <span>·</span>
+        <span>VinBus · VINFAST · VINHOMES</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Deep Pipeline Inspector Modal -->
+  <div class="modal-backdrop hidden" id="inspectorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Đóng cửa sổ">&times;</button>
+      <div class="modal-body-grid">
+        <div class="modal-poster-pane">
+          <div class="modal-poster-frame">
+            <img id="modalPosterImg" src="" alt="" />
+          </div>
+          <div class="modal-poster-actions">
+            <a id="modalDownloadBtn" href="#" download class="btn btn-primary btn-sm">Tải Poster PNG (1600×2000)</a>
+            <button type="button" id="modalLoadToGenBtn" class="btn btn-secondary btn-sm">Mở trong Live Generator</button>
+          </div>
+        </div>
+        <div class="modal-trace-pane">
+          <div class="modal-header-tags" id="modalHeaderTags"></div>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-sub" id="modalSub"></p>
+
+          <div class="trace-step">
+            <div class="trace-step-label"><span>01</span> Input Brief</div>
+            <div class="trace-kv-grid" id="modalInputGrid"></div>
+          </div>
+
+          <div class="trace-step">
+            <div class="trace-step-label"><span>02</span> Analyze Rule Output</div>
+            <div class="trace-kv-grid" id="modalAnalysisGrid"></div>
+          </div>
+
+          <div class="trace-step">
+            <div class="trace-step-label">
+              <span>03</span> Generate Visual (Master Prompt VITA-R2V-VISUAL-v1)
+              <button type="button" class="btn-mini" id="modalCopyPromptBtn">Sao chép Prompt</button>
+            </div>
+            <div class="trace-visual-row">
+              <img id="modalRawVisualImg" src="" alt="Raw Stage 3 Visual" />
+              <pre id="modalPromptText"></pre>
+            </div>
+          </div>
+
+          <div class="trace-step">
+            <div class="trace-step-label"><span>04</span> Quality Evaluation (5 Criteria)</div>
+            <div class="modal-scores-grid" id="modalScoresGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script src="src/poster-engine.js"></script>
+  <script src="src/workflow-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
