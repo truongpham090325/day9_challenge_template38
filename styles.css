@@ -20,6 +20,9 @@
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
   --shadow-lg: 0 28px 64px -20px rgba(15, 23, 42, 0.22);
+  --shadow-deck-active: 0 34px 70px -18px rgba(15, 23, 42, 0.3);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -312,26 +315,35 @@ body {
   display: block;
 }
 
-/* Hero Visual Deck */
+/* Hero Visual Deck — Silky 60fps Coordinated Fan Choreography */
 .hero-visual-deck {
   position: relative;
-  height: 440px;
+  height: 450px;
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 1200px;
 }
 
 .deck-card {
   position: absolute;
   width: 248px;
   aspect-ratio: 4 / 5;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   background: #FFFFFF;
   border: 1px solid rgba(15, 23, 42, 0.1);
   box-shadow: var(--shadow-lg);
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, z-index 0s;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform-origin: center 75%;
+  transition:
+    transform 0.54s var(--ease-smooth),
+    box-shadow 0.54s var(--ease-smooth),
+    opacity 0.42s var(--ease-smooth),
+    filter 0.42s var(--ease-smooth),
+    border-color 0.35s ease;
 }
 
 .deck-card img {
@@ -339,38 +351,103 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  user-select: none;
 }
 
+/* Resting fan positions (GPU translate3d, zero layout shift) */
 .deck-card-left {
-  transform: translateX(-142px) translateY(18px) rotate(-6deg) scale(0.92);
+  transform: translate3d(-148px, 16px, 0) rotate(-6deg) scale(0.92);
   z-index: 1;
 }
 
 .deck-card-center {
-  transform: translateY(-6px) scale(1.02);
+  transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.02);
   z-index: 3;
 }
 
 .deck-card-right {
-  transform: translateX(142px) translateY(18px) rotate(6deg) scale(0.92);
+  transform: translate3d(148px, 16px, 0) rotate(6deg) scale(0.92);
   z-index: 2;
 }
 
-.deck-card:hover {
-  z-index: 10;
-  transform: translateY(-14px) scale(1.05);
+/* Coordinated state: Left card focused — stays smoothly in left lane, neighbors yield */
+.hero-visual-deck[data-active="left"] .deck-card-left {
+  transform: translate3d(-154px, -16px, 0) rotate(-1.5deg) scale(1.06);
+  z-index: 5;
+  box-shadow: var(--shadow-deck-active);
+  border-color: rgba(67, 176, 42, 0.35);
+}
+.hero-visual-deck[data-active="left"] .deck-card-center {
+  transform: translate3d(28px, 8px, 0) rotate(2.2deg) scale(0.95);
+  z-index: 2;
+  opacity: 0.9;
+}
+.hero-visual-deck[data-active="left"] .deck-card-right {
+  transform: translate3d(172px, 24px, 0) rotate(8.5deg) scale(0.88);
+  z-index: 1;
+  opacity: 0.82;
 }
 
+/* Coordinated state: Center card focused — floats cleanly, side cards fan gently outward */
+.hero-visual-deck[data-active="center"] .deck-card-center {
+  transform: translate3d(0, -18px, 0) rotate(0deg) scale(1.07);
+  z-index: 5;
+  box-shadow: var(--shadow-deck-active);
+  border-color: rgba(20, 100, 244, 0.35);
+}
+.hero-visual-deck[data-active="center"] .deck-card-left {
+  transform: translate3d(-174px, 20px, 0) rotate(-8.5deg) scale(0.9);
+  z-index: 1;
+  opacity: 0.92;
+}
+.hero-visual-deck[data-active="center"] .deck-card-right {
+  transform: translate3d(174px, 20px, 0) rotate(8.5deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.92;
+}
+
+/* Coordinated state: Right card focused — stays smoothly in right lane, neighbors yield */
+.hero-visual-deck[data-active="right"] .deck-card-right {
+  transform: translate3d(154px, -16px, 0) rotate(1.5deg) scale(1.06);
+  z-index: 5;
+  box-shadow: var(--shadow-deck-active);
+  border-color: rgba(212, 155, 26, 0.45);
+}
+.hero-visual-deck[data-active="right"] .deck-card-center {
+  transform: translate3d(-28px, 8px, 0) rotate(-2.2deg) scale(0.95);
+  z-index: 2;
+  opacity: 0.9;
+}
+.hero-visual-deck[data-active="right"] .deck-card-left {
+  transform: translate3d(-172px, 24px, 0) rotate(-8.5deg) scale(0.88);
+  z-index: 1;
+  opacity: 0.82;
+}
+
+/* Refined unobtrusive brand pill tucked neatly along the bottom footer strip */
 .deck-tag {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 5px 10px;
+  left: 50%;
+  bottom: 8px;
+  transform: translate3d(-50%, 2px, 0);
+  padding: 4px 11px;
   border-radius: 99px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
+  white-space: nowrap;
   color: #FFFFFF;
   backdrop-filter: blur(8px);
+  opacity: 0.88;
+  transition: transform 0.4s var(--ease-smooth), opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.hero-visual-deck[data-active="left"] .deck-card-left .deck-tag,
+.hero-visual-deck[data-active="center"] .deck-card-center .deck-tag,
+.hero-visual-deck[data-active="right"] .deck-card-right .deck-tag {
+  transform: translate3d(-50%, -2px, 0);
+  opacity: 1;
 }
 
 .tag-vinbus { background: rgba(12, 45, 39, 0.88); }
@@ -698,14 +775,19 @@ body {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+  transition:
+    transform 0.42s var(--ease-smooth),
+    box-shadow 0.42s var(--ease-smooth),
+    border-color 0.3s ease;
   display: flex;
   flex-direction: column;
 }
 
 .poster-card:hover {
-  transform: translateY(-4px);
+  transform: translate3d(0, -6px, 0);
   box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .poster-thumb-btn {
@@ -725,11 +807,12 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.3s ease;
+  will-change: transform;
+  transition: transform 0.56s var(--ease-smooth);
 }
 
 .poster-card:hover .poster-thumb-btn img {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .poster-hover-cta {
@@ -737,19 +820,37 @@ body {
   inset: auto 14px 14px 14px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.86);
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
   color: #FFFFFF;
   font-size: 12.5px;
   font-weight: 700;
   text-align: center;
   opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 0.34s var(--ease-smooth),
+    transform 0.4s var(--ease-smooth);
 }
 
 .poster-card:hover .poster-hover-cta {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.poster-card.is-entering {
+  animation: cardFadeUp 0.45s var(--ease-smooth) both;
 }
 
 .poster-card-meta {
@@ -1242,17 +1343,26 @@ body {
   color: #94A3B8;
 }
 
-/* Inspector Modal */
+/* Inspector Modal — Smooth Fade & Scale Entrance */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
   background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.32s var(--ease-smooth), visibility 0.32s ease;
+}
+
+.modal-backdrop.is-closed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .modal-dialog {
@@ -1264,6 +1374,20 @@ body {
   border-radius: 22px;
   padding: 28px;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.42s var(--ease-smooth), opacity 0.32s var(--ease-smooth);
+}
+
+.modal-backdrop.is-closed .modal-dialog {
+  transform: translate3d(0, 18px, 0) scale(0.97);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card, .poster-card, .poster-thumb-btn img, .poster-hover-cta, .modal-backdrop, .modal-dialog {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 .modal-close {

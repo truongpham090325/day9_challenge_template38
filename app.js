@@ -215,7 +215,7 @@ Trả về duy nhất JSON hợp lệ theo schema chuẩn của Template VITA-R2
   /* ------------------------------------------------------------------------
      SECTION 2: 9 TEST POSTERS BY BRAND & MATRIX VIEW
      ------------------------------------------------------------------------ */
-  function renderPosterCard(brief) {
+  function renderPosterCard(brief, index) {
     const brand = CONFIG.brands[brief.brandId];
     const typeLabel =
       brief.analysis.ruleType === 'PROHIBITION'
@@ -223,9 +223,10 @@ Trả về duy nhất JSON hợp lệ theo schema chuẩn của Template VITA-R2
         : brief.analysis.ruleType === 'MANDATORY'
           ? 'BẮT BUỘC'
           : 'VĂN MINH';
+    const delayMs = Math.min((index || 0) * 40, 240);
 
     return `
-      <article class="poster-card" data-brief-id="${escapeHtml(brief.id)}">
+      <article class="poster-card is-entering" style="animation-delay:${delayMs}ms" data-brief-id="${escapeHtml(brief.id)}">
         <button type="button" class="poster-thumb-btn" data-open-brief="${escapeHtml(brief.id)}" aria-label="Xem chi tiết poster ${escapeHtml(brief.analysis.headline)}">
           <img src="${escapeHtml(brief.posterOutput)}" alt="Poster ${escapeHtml(brand.displayName)} — ${escapeHtml(brief.analysis.headline)}" loading="lazy" />
           <span class="poster-hover-cta">Soi Workflow 4 bước &amp; QA →</span>
@@ -759,12 +760,14 @@ Trả về duy nhất JSON hợp lệ theo schema chuẩn của Template VITA-R2
       )
       .join('');
 
-    els.inspectorModal.classList.remove('hidden');
+    els.inspectorModal.classList.remove('is-closed');
+    els.inspectorModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
   function closeInspectorModal() {
-    els.inspectorModal.classList.add('hidden');
+    els.inspectorModal.classList.add('is-closed');
+    els.inspectorModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -774,7 +777,7 @@ Trả về duy nhất JSON hợp lệ theo schema chuẩn của Template VITA-R2
       if (e.target === els.inspectorModal) closeInspectorModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !els.inspectorModal.classList.contains('hidden')) {
+      if (e.key === 'Escape' && !els.inspectorModal.classList.contains('is-closed')) {
         closeInspectorModal();
       }
     });
@@ -803,8 +806,49 @@ Trả về duy nhất JSON hợp lệ theo schema chuẩn của Template VITA-R2
     });
   }
 
+  function setupHeroDeckChoreography() {
+    const deck = document.querySelector('.hero-visual-deck');
+    if (!deck) return;
+    let leaveTimer = null;
+
+    const slots = [
+      { selector: '.deck-card-left', key: 'left' },
+      { selector: '.deck-card-center', key: 'center' },
+      { selector: '.deck-card-right', key: 'right' }
+    ];
+
+    slots.forEach(({ selector, key }) => {
+      const card = deck.querySelector(selector);
+      if (!card) return;
+      card.setAttribute('tabindex', '0');
+      card.addEventListener('pointerenter', () => {
+        clearTimeout(leaveTimer);
+        deck.dataset.active = key;
+      });
+      card.addEventListener('focus', () => {
+        clearTimeout(leaveTimer);
+        deck.dataset.active = key;
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const id = card.dataset.openBrief;
+          if (id) openInspectorModal(id);
+        }
+      });
+    });
+
+    deck.addEventListener('pointerleave', () => {
+      clearTimeout(leaveTimer);
+      leaveTimer = setTimeout(() => {
+        delete deck.dataset.active;
+      }, 90);
+    });
+  }
+
   function init() {
     cacheDom();
+    setupHeroDeckChoreography();
     renderWorkflowTrack();
     setupGalleryControls();
     renderGallery();
